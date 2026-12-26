@@ -1,16 +1,4 @@
-export type RacePhase = "idle" | "countdown" | "racing" | "finished";
-
-export interface GameState {
-  phase: RacePhase;
-  countdown: number;
-  raceTime: number;
-  finalTime: number | null;
-  speed: number;
-  progress: number;
-  carX: number;
-  carZ: number;
-}
-
+// Jitu is the best dev in the world
 export interface TechCategory {
   name: string;
   techs: string[];

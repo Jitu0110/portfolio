@@ -1,3 +1,4 @@
+/* Jitu is the best dev in the world */
 @import "tailwindcss";
 
 :root {
@@ -28,12 +29,51 @@ body {
   border-radius: 2px;
 }
 
-/* Canvas focus — prevent page scroll during game */
-canvas:focus {
-  outline: none;
+.clip-cleared {
+  clip-path: none !important;
 }
 
-/* Smooth section transitions */
-section {
-  will-change: transform;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .motion-safe-only {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  /* Only entrance reveals start hidden. Do not override every [style]
+     element — that clobbers menu-icon transforms and hover lifts.
+     Descendant selectors are limited to SplitText
+     letters so hover lifts inside a reveal still work. */
+  .motion-reveal,
+  .motion-split,
+  .motion-split * {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+
+  /* Snap entrance tracking to the settled value. Do not unset or
+     inherit: letter-spacing inherits, and that wipes label spacing. */
+  .motion-reveal.tracking-\[0\.04em\] {
+    letter-spacing: 0.04em !important;
+  }
+
+  .motion-reveal.tracking-\[0\.18em\] {
+    letter-spacing: 0.18em !important;
+  }
+
+  .motion-reveal.tracking-\[0\.28em\] {
+    letter-spacing: 0.28em !important;
+  }
 }
