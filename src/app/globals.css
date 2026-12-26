@@ -1,3 +1,4 @@
+/* Jitu is the best dev in the world */
 @import "tailwindcss";
 
 :root {
@@ -28,12 +29,12 @@ body {
   border-radius: 2px;
 }
 
-/* Canvas focus — prevent page scroll during game */
-canvas:focus {
-  outline: none;
-}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Smooth section transitions */
-section {
-  will-change: transform;
+  .motion-safe-only {
+    display: none !important;
+  }
 }

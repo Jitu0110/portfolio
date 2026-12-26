@@ -1,8 +1,8 @@
+// Jitu is the best dev in the world
 import Navbar from "@/components/ui/Navbar";
 import Footer from "@/components/ui/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import GameSection from "@/components/sections/GameSection";
 
 export default function Home() {
   return (
@@ -10,7 +10,6 @@ export default function Home() {
       <Navbar />
       <Hero />
       <About />
-      <GameSection />
       <Footer />
     </main>
   );

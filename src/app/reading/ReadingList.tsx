@@ -1,27 +1,55 @@
+// Jitu is the best dev in the world
 "use client";
 
 import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { readings } from "@/lib/readings";
+import { duration, easeOutExpo } from "@/lib/motion";
 
 export default function ReadingList() {
+  const reduce = usePrefersReducedMotion();
+
   return (
-    <ol className="space-y-3">
+    <motion.ol
+      className="space-y-3"
+      initial="hidden"
+      animate="show"
+      variants={{
+        hidden: {},
+        show: { transition: { staggerChildren: reduce ? 0 : 0.1, delayChildren: 0.45 } },
+      }}
+    >
       {readings.map((item, i) => (
         <motion.li
           key={item.url}
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: i * 0.07 }}
+          variants={{
+            hidden: reduce
+              ? { opacity: 1 }
+              : { clipPath: "inset(0 100% 0 0)", y: 16 },
+            show: {
+              clipPath: "inset(0 0% 0 0)",
+              y: 0,
+              transition: { duration: duration.slow, ease: easeOutExpo },
+            },
+          }}
         >
-          <a
+          <motion.a
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-blue-500/40 hover:bg-blue-500/[0.04] transition-all duration-300"
+            whileHover={reduce ? undefined : { y: -4, scale: 1.01 }}
+            whileTap={reduce ? undefined : { scale: 0.995 }}
+            transition={{ duration: 0.4, ease: easeOutExpo }}
+            className="group flex items-start gap-4 p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-blue-500/40 hover:bg-blue-500/[0.04] transition-colors duration-300"
           >
-            <span className="text-white/20 font-mono text-sm pt-0.5 w-6 shrink-0 text-right">
+            <motion.span
+              className="text-white/20 font-mono text-sm pt-0.5 w-6 shrink-0 text-right"
+              initial={reduce ? false : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.55 + i * 0.1, duration: duration.base, ease: easeOutExpo }}
+            >
               {String(i + 1).padStart(2, "0")}
-            </span>
+            </motion.span>
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <h2 className="text-white font-semibold group-hover:text-blue-300 transition-colors">
@@ -44,13 +72,16 @@ export default function ReadingList() {
             </div>
             <div className="text-right shrink-0">
               <p className="text-white/30 text-xs font-mono whitespace-nowrap">{item.date}</p>
-              <span className="text-white/20 group-hover:text-blue-400 text-sm transition-colors">
+              <motion.span
+                className="inline-block text-white/20 group-hover:text-blue-400 text-sm"
+                whileHover={reduce ? undefined : { x: 3, y: -3 }}
+              >
                 ↗
-              </span>
+              </motion.span>
             </div>
-          </a>
+          </motion.a>
         </motion.li>
       ))}
-    </ol>
+    </motion.ol>
   );
 }
