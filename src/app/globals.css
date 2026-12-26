@@ -37,4 +37,25 @@ body {
   .motion-safe-only {
     display: none !important;
   }
+
+  /* Framer Motion writes inline hidden states during SSR. Override them
+     immediately so reduced-motion users never wait on entrance choreography. */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  [style] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+  }
+
+  [style*="letter-spacing"] {
+    letter-spacing: inherit !important;
+  }
 }
