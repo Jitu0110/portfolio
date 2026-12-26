@@ -55,7 +55,7 @@ export function SectionTitle({ children, accent }: { children: ReactNode; accent
           whileInView={{ letterSpacing: "0.18em", opacity: 1 }}
           viewport={viewportOnce}
           transition={{ duration: duration.slow, delay: 0.12, ease: easeOutExpo }}
-          className="motion-reveal text-blue-400 text-lg font-medium uppercase text-sm"
+          className="motion-reveal text-blue-400 text-lg font-medium uppercase text-sm tracking-[0.18em]"
         >
           {accent}
         </motion.p>

@@ -62,4 +62,18 @@ body {
     clip-path: none !important;
     filter: none !important;
   }
+
+  /* Snap entrance tracking to the settled value. Do not unset or
+     inherit: letter-spacing inherits, and that wipes label spacing. */
+  .motion-reveal.tracking-\[0\.04em\] {
+    letter-spacing: 0.04em !important;
+  }
+
+  .motion-reveal.tracking-\[0\.18em\] {
+    letter-spacing: 0.18em !important;
+  }
+
+  .motion-reveal.tracking-\[0\.28em\] {
+    letter-spacing: 0.28em !important;
+  }
 }

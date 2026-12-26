@@ -155,7 +155,7 @@ export default function Hero() {
           animate={{ clipPath: "inset(0 0% 0 0%)", letterSpacing: "0.04em", opacity: 1 }}
           transition={{ duration: duration.slow, delay: 0.62, ease: easeOutExpo }}
           onAnimationComplete={subtitleClip.onClipAnimationComplete}
-          className={`motion-reveal text-xl md:text-2xl text-white/60 font-light mb-3 tracking-wide ${subtitleClip.clipClearedClass ?? ""}`}
+          className={`motion-reveal text-xl md:text-2xl text-white/60 font-light mb-3 tracking-[0.04em] ${subtitleClip.clipClearedClass ?? ""}`}
         >
           Software Engineer &nbsp;·&nbsp; Full Stack Developer
         </motion.p>
