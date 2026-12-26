@@ -4,10 +4,12 @@
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import HoverLift from "@/components/motion/HoverLift";
+import { useClearedClip } from "@/components/motion/Reveal";
 import { duration, easeOutExpo, viewportOnce } from "@/lib/motion";
 
 export default function Footer() {
   const reduce = usePrefersReducedMotion();
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
 
   return (
     <motion.footer
@@ -15,7 +17,8 @@ export default function Footer() {
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
       viewport={viewportOnce}
       transition={{ duration: duration.slow, ease: easeOutExpo }}
-      className="border-t border-white/5 py-10 px-6"
+      onAnimationComplete={onClipAnimationComplete}
+      className={`motion-reveal border-t border-white/5 py-10 px-6 ${clipClearedClass ?? ""}`}
     >
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4">

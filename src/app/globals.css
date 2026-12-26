@@ -29,6 +29,10 @@ body {
   border-radius: 2px;
 }
 
+.clip-cleared {
+  clip-path: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -38,8 +42,6 @@ body {
     display: none !important;
   }
 
-  /* Framer Motion writes inline hidden states during SSR. Override them
-     immediately so reduced-motion users never wait on entrance choreography. */
   *,
   *::before,
   *::after {
@@ -48,14 +50,16 @@ body {
     scroll-behavior: auto !important;
   }
 
-  [style] {
+  /* Only entrance reveals start hidden. Do not override every [style]
+     element — that clobbers menu-icon transforms and hover lifts.
+     Descendant selectors are limited to SplitText
+     letters so hover lifts inside a reveal still work. */
+  .motion-reveal,
+  .motion-split,
+  .motion-split * {
     opacity: 1 !important;
     transform: none !important;
     clip-path: none !important;
     filter: none !important;
-  }
-
-  [style*="letter-spacing"] {
-    letter-spacing: inherit !important;
   }
 }

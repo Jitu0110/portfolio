@@ -2,9 +2,17 @@
 "use client";
 
 import { motion, type HTMLMotionProps } from "framer-motion";
-import { ReactNode } from "react";
+import { ReactNode, useState } from "react";
 import { duration, easeOutExpo, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+
+export function useClearedClip() {
+  const [cleared, setCleared] = useState(false);
+  return {
+    onClipAnimationComplete: () => setCleared(true),
+    clipClearedClass: cleared ? "clip-cleared" : undefined,
+  };
+}
 
 type RevealKind = "clip-up" | "clip-left" | "clip-inset" | "rise" | "mask";
 
@@ -56,14 +64,17 @@ export default function Reveal({
   once = true,
   ...rest
 }: RevealProps) {
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
+
   return (
     <motion.div
-      className={cn(className)}
+      className={cn("motion-reveal", clipClearedClass, className)}
       initial={hiddenFor(kind)}
       whileInView={shownFor(kind)}
       viewport={{ ...viewportOnce, once }}
       transition={{ duration: duration.slow, delay, ease: easeOutExpo }}
       {...rest}
+      onAnimationComplete={onClipAnimationComplete}
     >
       {children}
     </motion.div>
@@ -106,9 +117,12 @@ export function StaggerItem({
   children: ReactNode;
   className?: string;
 }) {
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
+
   return (
     <motion.div
-      className={className}
+      className={cn("motion-reveal", clipClearedClass, className)}
+      onAnimationComplete={onClipAnimationComplete}
       variants={{
         hidden: { clipPath: "inset(0% 0% 100% 0%)", y: 18 },
         show: {

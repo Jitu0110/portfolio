@@ -6,12 +6,13 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Image from "next/image";
 import { useRef } from "react";
 import SectionWrapper from "@/components/ui/SectionWrapper";
-import { Stagger, StaggerItem } from "@/components/motion/Reveal";
+import { Stagger, StaggerItem, useClearedClip } from "@/components/motion/Reveal";
 import HoverLift from "@/components/motion/HoverLift";
 import { duration, easeOutExpo, viewportOnce } from "@/lib/motion";
 
 export default function About() {
   const reduce = usePrefersReducedMotion();
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
   const photoRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
     target: photoRef,
@@ -29,7 +30,8 @@ export default function About() {
           whileInView={{ clipPath: "inset(0% 0% 0% 0%)", scale: 1 }}
           viewport={viewportOnce}
           transition={{ duration: duration.slow, ease: easeOutExpo }}
-          className="relative h-80 lg:h-96 rounded-2xl overflow-hidden border border-white/10 group"
+          onAnimationComplete={onClipAnimationComplete}
+          className={`motion-reveal relative h-80 lg:h-96 rounded-2xl overflow-hidden border border-white/10 group ${clipClearedClass ?? ""}`}
         >
           <motion.div style={{ y: imageY, scale: imageScale }} className="absolute inset-0">
             <Image
@@ -47,7 +49,7 @@ export default function About() {
             whileInView={{ y: 0, opacity: 1 }}
             viewport={viewportOnce}
             transition={{ duration: duration.base, delay: 0.35, ease: easeOutExpo }}
-            className="absolute bottom-4 left-4"
+            className="motion-reveal absolute bottom-4 left-4"
           >
             <p className="text-white font-semibold">Jitendra Vasishta</p>
             <p className="text-white/60 text-xs">Somewhere in Big Sur, California</p>

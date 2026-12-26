@@ -3,6 +3,7 @@
 
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useClearedClip } from "@/components/motion/Reveal";
 import { cn } from "@/lib/utils";
 import { ReactNode } from "react";
 import { duration, easeOutExpo, viewportOnce } from "@/lib/motion";
@@ -15,6 +16,7 @@ interface SectionWrapperProps {
 
 export default function SectionWrapper({ id, className, children }: SectionWrapperProps) {
   const reduce = usePrefersReducedMotion();
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
 
   return (
     <motion.section
@@ -23,7 +25,8 @@ export default function SectionWrapper({ id, className, children }: SectionWrapp
       whileInView={{ clipPath: "inset(0% 0% 0% 0%)", y: 0 }}
       viewport={viewportOnce}
       transition={{ duration: duration.slow, ease: easeOutExpo }}
-      className={cn("py-24 px-6 max-w-6xl mx-auto", className)}
+      onAnimationComplete={onClipAnimationComplete}
+      className={cn("motion-reveal py-24 px-6 max-w-6xl mx-auto", clipClearedClass, className)}
     >
       {children}
     </motion.section>
@@ -32,6 +35,7 @@ export default function SectionWrapper({ id, className, children }: SectionWrapp
 
 export function SectionTitle({ children, accent }: { children: ReactNode; accent?: string }) {
   const reduce = usePrefersReducedMotion();
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
 
   return (
     <div className="mb-16 text-center">
@@ -40,7 +44,8 @@ export function SectionTitle({ children, accent }: { children: ReactNode; accent
         whileInView={{ clipPath: "inset(0 0 0% 0)", y: 0 }}
         viewport={viewportOnce}
         transition={{ duration: duration.slow, ease: easeOutExpo }}
-        className="text-4xl md:text-5xl font-bold text-white mb-3"
+        onAnimationComplete={onClipAnimationComplete}
+        className={cn("motion-reveal text-4xl md:text-5xl font-bold text-white mb-3", clipClearedClass)}
       >
         {children}
       </motion.h2>
@@ -50,7 +55,7 @@ export function SectionTitle({ children, accent }: { children: ReactNode; accent
           whileInView={{ letterSpacing: "0.18em", opacity: 1 }}
           viewport={viewportOnce}
           transition={{ duration: duration.slow, delay: 0.12, ease: easeOutExpo }}
-          className="text-blue-400 text-lg font-medium uppercase text-sm"
+          className="motion-reveal text-blue-400 text-lg font-medium uppercase text-sm"
         >
           {accent}
         </motion.p>
@@ -60,7 +65,7 @@ export function SectionTitle({ children, accent }: { children: ReactNode; accent
         whileInView={{ scaleX: 1 }}
         viewport={viewportOnce}
         transition={{ duration: duration.base, delay: 0.2, ease: easeOutExpo }}
-        className="w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mx-auto mt-4 origin-left"
+        className="motion-reveal w-16 h-0.5 bg-gradient-to-r from-blue-500 to-transparent mx-auto mt-4 origin-left"
       />
     </div>
   );

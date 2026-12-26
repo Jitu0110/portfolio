@@ -1,70 +1,20 @@
 // Jitu is the best dev in the world
 "use client";
 
-import { useState, useEffect, type ReactNode } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
-import { useRouteTransition } from "@/components/motion/RouteCurtain";
+import { useClearedClip } from "@/components/motion/Reveal";
 import { duration, easeOutExpo } from "@/lib/motion";
 
 const sectionLinks: { label: string; id: string }[] = [];
 
-function NavItem({
-  href,
-  children,
-  active,
-  onClick,
-}: {
-  href: string;
-  children: ReactNode;
-  active?: boolean;
-  onClick?: () => void;
-}) {
-  const reduce = usePrefersReducedMotion();
-  const transition = useRouteTransition();
-
-  return (
-    <Link
-      href={href}
-      onClick={onClick}
-      onNavigate={(e) => {
-        if (!transition || reduce) return;
-        if (href === window.location.pathname) return;
-        e.preventDefault();
-        transition.navigate(href);
-      }}
-      className={`relative text-sm font-medium transition-colors duration-200 ${
-        active ? "text-white" : "text-white/50 hover:text-white"
-      }`}
-    >
-      <motion.span
-        className="inline-block"
-        whileHover={reduce ? undefined : { y: -1 }}
-        transition={{ duration: 0.35, ease: easeOutExpo }}
-      >
-        {children}
-      </motion.span>
-      <motion.span
-        aria-hidden="true"
-        className="absolute left-0 right-0 -bottom-1 h-px origin-left bg-blue-400"
-        initial={false}
-        animate={{ scaleX: active ? 1 : 0, opacity: active ? 1 : 0.0 }}
-        whileHover={reduce ? undefined : { scaleX: 1, opacity: 1 }}
-        transition={{ duration: 0.4, ease: easeOutExpo }}
-      />
-    </Link>
-  );
-}
-
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const pathname = usePathname();
-  const onHome = pathname === "/";
   const reduce = usePrefersReducedMotion();
-  const transition = useRouteTransition();
+  const { onClipAnimationComplete, clipClearedClass } = useClearedClip();
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
@@ -73,19 +23,14 @@ export default function Navbar() {
   }, []);
 
   const handleSectionClick = (e: React.MouseEvent, id: string) => {
-    if (onHome) {
-      e.preventDefault();
-      document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    }
+    e.preventDefault();
+    document.getElementById(id)?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     setMobileOpen(false);
   };
 
   const goHome = (e: React.MouseEvent) => {
-    if (onHome) {
-      e.preventDefault();
-      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
-      return;
-    }
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   };
 
   return (
@@ -93,19 +38,14 @@ export default function Navbar() {
       initial={reduce ? false : { y: -28, clipPath: "inset(0 0 100% 0)" }}
       animate={{ y: 0, clipPath: "inset(0 0 0% 0)" }}
       transition={{ duration: duration.slow, ease: easeOutExpo }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-black/80 backdrop-blur-xl border-b border-white/5" : ""
+      onAnimationComplete={onClipAnimationComplete}
+      className={`motion-reveal ${clipClearedClass ?? ""} fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-black/80 backdrop-blur-xl border-b border-white/5" : ""
         }`}
     >
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link
           href="/"
           onClick={goHome}
-          onNavigate={(e) => {
-            if (onHome) return;
-            if (!transition || reduce) return;
-            e.preventDefault();
-            transition.navigate("/");
-          }}
           className="text-white font-bold text-lg tracking-tight hover:text-blue-400 transition-colors"
         >
           <motion.span
@@ -128,9 +68,6 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <NavItem href="/reading" active={pathname === "/reading"}>
-            Reading
-          </NavItem>
           <a
             href="/resume.pdf"
             target="_blank"
@@ -203,27 +140,6 @@ export default function Navbar() {
                   {link.label}
                 </a>
               ))}
-              <motion.div
-                variants={{
-                  hidden: reduce ? { opacity: 1 } : { clipPath: "inset(0 100% 0 0)", x: -8 },
-                  show: { clipPath: "inset(0 0% 0 0)", x: 0 },
-                }}
-              >
-                <Link
-                  href="/reading"
-                  onClick={() => setMobileOpen(false)}
-                  onNavigate={(e) => {
-                    setMobileOpen(false);
-                    if (!transition || reduce) return;
-                    if (pathname === "/reading") return;
-                    e.preventDefault();
-                    transition.navigate("/reading");
-                  }}
-                  className="block w-full text-left text-white/60 hover:text-white text-sm font-medium py-1 transition-colors"
-                >
-                  Reading
-                </Link>
-              </motion.div>
               <motion.a
                 variants={{
                   hidden: reduce ? { opacity: 1 } : { clipPath: "inset(0 100% 0 0)", x: -8 },

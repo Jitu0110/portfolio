@@ -6,11 +6,15 @@ import { useEffect, useRef } from "react";
 import SplitText from "@/components/motion/SplitText";
 import { duration, easeOutExpo } from "@/lib/motion";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useClearedClip } from "@/components/motion/Reveal";
 
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
   const reduce = usePrefersReducedMotion();
+  const vasishtaClip = useClearedClip();
+  const subtitleClip = useClearedClip();
+  const blurbClip = useClearedClip();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
@@ -124,23 +128,22 @@ export default function Hero() {
         style={{ y: contentY, opacity: contentOpacity }}
         className="relative z-10 text-center px-6 max-w-5xl mx-auto w-full"
       >
-        {!reduce && (
-          <motion.div
-            initial={{ scaleX: 0, opacity: 0 }}
-            animate={{ scaleX: 1, opacity: 1 }}
-            transition={{ duration: duration.slow, ease: easeOutExpo }}
-            className="mx-auto mb-8 h-px w-24 origin-center bg-gradient-to-r from-transparent via-blue-400 to-transparent"
-          />
-        )}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{ scaleX: 1, opacity: 1 }}
+          transition={{ duration: duration.slow, ease: easeOutExpo }}
+          className="motion-reveal mx-auto mb-8 h-px w-24 origin-center bg-gradient-to-r from-transparent via-blue-400 to-transparent"
+        />
 
         <h1 className="text-5xl md:text-8xl font-black text-white mb-4 leading-none tracking-tight">
           <SplitText text="Jitendra" delay={0.12} />
           <span className="inline-block overflow-hidden align-bottom">
             <motion.span
-              className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600"
+              className={`motion-reveal inline-block text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-blue-600 ${vasishtaClip.clipClearedClass ?? ""}`}
               initial={reduce ? false : { y: "110%", clipPath: "inset(0 0 100% 0)" }}
               animate={{ y: "0%", clipPath: "inset(0 0 0% 0)" }}
               transition={{ duration: duration.slow, delay: 0.42, ease: easeOutExpo }}
+              onAnimationComplete={vasishtaClip.onClipAnimationComplete}
             >
               {" "}Vasishta
             </motion.span>
@@ -151,7 +154,8 @@ export default function Hero() {
           initial={reduce ? false : { clipPath: "inset(0 50% 0 50%)", letterSpacing: "0.4em", opacity: 0 }}
           animate={{ clipPath: "inset(0 0% 0 0%)", letterSpacing: "0.04em", opacity: 1 }}
           transition={{ duration: duration.slow, delay: 0.62, ease: easeOutExpo }}
-          className="text-xl md:text-2xl text-white/60 font-light mb-3 tracking-wide"
+          onAnimationComplete={subtitleClip.onClipAnimationComplete}
+          className={`motion-reveal text-xl md:text-2xl text-white/60 font-light mb-3 tracking-wide ${subtitleClip.clipClearedClass ?? ""}`}
         >
           Software Engineer &nbsp;·&nbsp; Full Stack Developer
         </motion.p>
@@ -160,7 +164,8 @@ export default function Hero() {
           initial={reduce ? false : { clipPath: "inset(0 0 100% 0)", y: 16 }}
           animate={{ clipPath: "inset(0 0 0% 0)", y: 0 }}
           transition={{ duration: duration.base, delay: 0.82, ease: easeOutExpo }}
-          className="text-base md:text-lg text-white/40 max-w-2xl mx-auto leading-relaxed"
+          onAnimationComplete={blurbClip.onClipAnimationComplete}
+          className={`motion-reveal text-base md:text-lg text-white/40 max-w-2xl mx-auto leading-relaxed ${blurbClip.clipClearedClass ?? ""}`}
         >
           I build scalable software, AI-powered products, and interactive web experiences.
         </motion.p>
@@ -169,27 +174,25 @@ export default function Hero() {
           initial={reduce ? false : { opacity: 0, letterSpacing: "0.5em" }}
           animate={{ opacity: 1, letterSpacing: "0.28em" }}
           transition={{ duration: duration.slow, delay: 1.02, ease: easeOutExpo }}
-          className="text-sm text-white/25 mt-3 uppercase"
+          className="motion-reveal text-sm text-white/25 mt-3 uppercase tracking-[0.28em]"
         >
           Seattle, Washington
         </motion.p>
 
-        {!reduce && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1.35, duration: 0.8 }}
-            className="mt-14 flex flex-col items-center gap-2 text-white/25"
-          >
-            <span className="text-[10px] tracking-[0.35em] uppercase">Scroll</span>
-            <motion.span
-              aria-hidden="true"
-              className="block h-10 w-px origin-top bg-gradient-to-b from-blue-400/80 to-transparent"
-              animate={{ scaleY: [0.35, 1, 0.35], opacity: [0.3, 1, 0.3] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </motion.div>
-        )}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.35, duration: 0.8 }}
+          className="motion-reveal mt-14 flex flex-col items-center gap-2 text-white/25"
+        >
+          <span className="text-[10px] tracking-[0.35em] uppercase">Scroll</span>
+          <motion.span
+            aria-hidden="true"
+            className="block h-10 w-px origin-top bg-gradient-to-b from-blue-400/80 to-transparent"
+            animate={reduce ? { scaleY: 1, opacity: 0.7 } : { scaleY: [0.35, 1, 0.35], opacity: [0.3, 1, 0.3] }}
+            transition={reduce ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
       </motion.div>
     </section>
   );
