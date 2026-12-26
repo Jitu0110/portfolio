@@ -178,21 +178,6 @@ export default function Hero() {
         >
           Seattle, Washington
         </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.35, duration: 0.8 }}
-          className="motion-reveal mt-14 flex flex-col items-center gap-2 text-white/25"
-        >
-          <span className="text-[10px] tracking-[0.35em] uppercase">Scroll</span>
-          <motion.span
-            aria-hidden="true"
-            className="block h-10 w-px origin-top bg-gradient-to-b from-blue-400/80 to-transparent"
-            animate={reduce ? { scaleY: 1, opacity: 0.7 } : { scaleY: [0.35, 1, 0.35], opacity: [0.3, 1, 0.3] }}
-            transition={reduce ? { duration: 0 } : { duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.div>
       </motion.div>
     </section>
   );
